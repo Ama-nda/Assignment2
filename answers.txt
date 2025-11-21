@@ -1,0 +1,51 @@
+Assignment 2 - Operating Systems Explanations (CSE233)
+
+I. Code Examples from Lab-5
+
+Example 1: Process Creation (process_creation.c)
+
+This program demonstrates the core Linux mechanism for process creation using the fork() system call (Lab 5, Exercise 1). The key outcome is the split of a single process into two independent, concurrent processes (Parent and Child).
+
+Job of the Code: The fork() function clones the calling process. The code then uses the return value to separate execution paths:
+
+Child Process (pid == 0): This is the newly created copy. It uses getpid() to print its own ID and getppid() to print the Parent's ID.
+
+Parent Process (pid > 0): This is the original process. It prints the PID of the new Child it just created.
+
+Result: The final printf statement runs twice, once by each process, illustrating concurrent execution.
+
+Example 5: Role of the Linker (file1.c and file2.c)
+
+This example demonstrates the compilation of two separate source files into a single executable (Lab 5, Exercise 5).
+
+Job of the Code: file2.c contains main() and calls the function hello(). file1.c contains the definition of hello().
+
+Explanation: The job of the Linker is to resolve the external reference in file2.c to the function defined in file1.c, combining their compiled code into one runnable program.
+
+Example 6: Role of the Loader (simple_program.c)
+
+This example demonstrates the need for dynamic libraries (Lab 5, Exercise 6).
+
+Job of the Code: The program calls printf(). This function is not part of the core C code but resides in an external library (like libc).
+
+Explanation: The Loader is the part of the OS responsible for finding and loading the shared library containing the compiled code for printf() into the program's memory space just before execution begins.
+
+II. The Job of the Linker (Conceptual)
+
+The Linker is a software utility that executes after the compiler (translator). Its primary role is to assemble the final executable file from various compiled components.
+
+Symbol Resolution: It resolves external references. For example, it finds and replaces symbolic names (like the hello() function used in Exercise 5) with their actual memory addresses in the final program.
+
+Relocation: It combines the compiled code and data from all input object files (.o) and libraries, adjusting all internal addresses to match their final location within the single, unified executable file structure.
+
+III. The Job of the Loader (Conceptual)
+
+The Loader is a part of the operating system kernel that runs before execution begins. Its job is to take the linker's output (the executable file) and prepare it for the CPU.
+
+Memory Mapping: It allocates and sets up the necessary memory space (the process's virtual address space) in the computer's RAM.
+
+Program Loading: It physically copies the program's instructions and initialized data from the file on disk into the newly allocated memory segments.
+
+Dynamic Linking: As shown in Exercise 6, the Loader finds and loads any required shared libraries (like the C library for printf) into the process's memory space at runtime.
+
+Start Execution: It initializes the CPU registers and transfers control to the program's starting point (main), officially beginning execution.
